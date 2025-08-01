@@ -6,6 +6,7 @@ import {
   NAVIGATE_TO_MANAGE_PROFILE,
   PermissionDirective,
   SessionStateService,
+  SSRService,
   ToInjectorPipe,
 } from '@abp/ng.core';
 import { AbpVisibleDirective, UserMenu, UserMenuService } from '@abp/ng.theme.shared';
@@ -36,11 +37,15 @@ export class CurrentUserComponent {
 
   currentUser$: Observable<CurrentUserDto> = this.configState.getOne$('currentUser');
   selectedTenant$ = this.sessionState.getTenant$();
-
   trackByFn: TrackByFunction<UserMenu> = (_, element) => element.id;
+  private ssrService = inject(SSRService);
 
   get smallScreen(): boolean {
-    return window.innerWidth < 992;
+    if (this.ssrService.isServer) {
+      return false;
+    } else {
+      return window.innerWidth < 992;
+    }
   }
 
   navigateToLogin() {

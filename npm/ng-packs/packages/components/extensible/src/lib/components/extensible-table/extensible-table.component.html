@@ -1,4 +1,5 @@
-<ngx-datatable
+@if (ssrService.isBrowser) {
+  <ngx-datatable
   default
   [rows]="data"
   [count]="recordsTotal"
@@ -10,7 +11,7 @@
 >
 @if(selectable) {
   <ngx-datatable-column [width]="50" [sortable]="false" [canAutoResize]="false" [draggable]="false" [resizeable]="false">
-  
+
     <ng-template ngx-datatable-header-template let-value="value" let-allRowsSelected="allRowsSelected"
       let-selectFn="selectFn">
       @if (_selectionType !== 'single') {
@@ -20,7 +21,7 @@
       </div>
       }
     </ng-template>
-  
+
     <ng-template ngx-datatable-cell-template let-value="value" let-row="row" let-isSelected="isSelected"
       let-onCheckboxChangeFn="onCheckboxChangeFn">
       @if(_selectionType === 'single') {
@@ -34,7 +35,7 @@
       </div>
       }
     </ng-template>
-  
+
   </ngx-datatable-column>
   }
   @if (actionsTemplate || (actionList.length && hasAtLeastOnePermittedAction)) {
@@ -129,3 +130,4 @@
     </ngx-datatable-column>
   }
 </ngx-datatable>
+}
