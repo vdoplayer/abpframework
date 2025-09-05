@@ -121,6 +121,8 @@ export class UsersComponent implements OnInit {
 
   trackByFn: TrackByFunction<AbstractControl> = (index, item) => Object.keys(item)[0] || index;
 
+  constructor() {}
+
   onVisiblePermissionChange = (event: boolean) => {
     this.visiblePermissions = event;
   };
@@ -232,7 +234,11 @@ export class UsersComponent implements OnInit {
   }
 
   private hookToQuery() {
-    this.list.hookToQuery(query => this.service.getList(query)).subscribe(res => (this.data = res));
+    this.list
+      .hookToQuery(query => this.service.getList(query))
+      .subscribe(res => {
+        this.data = res;
+      });
   }
 
   openPermissionsModal(providerKey: string, entityDisplayName?: string) {

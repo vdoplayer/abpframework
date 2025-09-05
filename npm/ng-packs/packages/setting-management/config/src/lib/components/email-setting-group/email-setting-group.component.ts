@@ -22,7 +22,7 @@ import {
   ConfigStateService,
   LocalizationPipe,
   LocalizationService,
-  PermissionDirective,
+  PermissionDirective
 } from '@abp/ng.core';
 import { NgxValidateCoreModule } from '@ngx-validate/core';
 import { CommonModule } from '@angular/common';
@@ -61,6 +61,8 @@ export class EmailSettingGroupComponent implements OnInit {
   emailingPolicy = SettingManagementPolicyNames.Emailing;
   isEmailTestModalOpen = false;
   modalSize: NgbModalOptions = { size: 'lg' };
+
+  constructor() {}
 
   ngOnInit() {
     this.getData();

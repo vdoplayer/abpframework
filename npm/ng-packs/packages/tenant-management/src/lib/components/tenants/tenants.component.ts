@@ -24,7 +24,7 @@ import {
   FormPropData,
   generateFormFromProps,
 } from '@abp/ng.components/extensible';
-import { Component, inject, Injector, OnInit } from '@angular/core';
+import { Component, inject, Injector, makeStateKey, OnInit } from '@angular/core';
 import {
   FormsModule,
   ReactiveFormsModule,
@@ -84,10 +84,13 @@ export class TenantsComponent implements OnInit {
   modalBusy = false;
 
   featureManagementKey = eFeatureManagementComponents.FeatureManagement;
+  TENANTS_KEY = makeStateKey<PagedResultDto<TenantDto>>('tenants');
 
   get hasSelectedTenant(): boolean {
     return Boolean(this.selected.id);
   }
+
+  constructor() {}
 
   onVisibleFeaturesChange = (value: boolean) => {
     this.visibleFeatures = value;

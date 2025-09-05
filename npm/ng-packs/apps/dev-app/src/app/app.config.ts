@@ -1,5 +1,11 @@
 import { ApplicationConfig, provideZoneChangeDetection } from '@angular/core';
 import { provideRouter } from '@angular/router';
+import {
+  provideClientHydration,
+  withEventReplay,
+  withHttpTransferCacheOptions,
+  withIncrementalHydration,
+} from '@angular/platform-browser';
 
 import { appRoutes } from './app.routes';
 import { APP_ROUTE_PROVIDER } from './route.provider';
@@ -18,7 +24,6 @@ import { provideAnimations } from '@angular/platform-browser/animations';
 
 export const appConfig: ApplicationConfig = {
   providers: [
-    provideRouter(appRoutes),
     APP_ROUTE_PROVIDER,
     provideAbpCore(
       withOptions({
@@ -38,5 +43,11 @@ export const appConfig: ApplicationConfig = {
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideThemeBasicConfig(),
     provideAnimations(),
+    provideRouter(appRoutes),
+    provideClientHydration(
+      withEventReplay(),
+      withHttpTransferCacheOptions({}),
+      withIncrementalHydration(),
+    ),
   ],
 };
